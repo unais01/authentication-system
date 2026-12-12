@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="py-5 text-center">
+    <h1 class="display-5 fw-bold">Welcome to DroDot Media</h1>
+    {% if user.is_authenticated %}
+        <p class="lead">Hello, {{ user.first_name|default:user.email }}.</p>
+    {% else %}
+        <p class="lead">Please log in or register to continue.</p>
+    {% endif %}
+</div>
+{% endblock %}
