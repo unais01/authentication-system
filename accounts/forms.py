@@ -34,6 +34,17 @@ class RegisterForm(BootstrapFormMixin, UserCreationForm):
         self.fields['last_name'].required = True
 
 
+class ProfileForm(BootstrapFormMixin, forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ('first_name', 'last_name', 'phone')
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['first_name'].required = True
+        self.fields['last_name'].required = True
+
+
 class LoginForm(BootstrapFormMixin, AuthenticationForm):
     def clean_username(self):
         return self.cleaned_data['username'].lower()
