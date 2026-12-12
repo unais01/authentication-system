@@ -1,0 +1,7 @@
+<div class="banner role-{{ accent }}">
+    <span class="avatar avatar-lg" aria-hidden="true">{% include 'includes/initials.html' with person=user %}</span>
+    <div>
+        <h1>{{ heading }}</h1>
+        <p>Welcome, {{ user.first_name|default:user.email }}. {{ note }}</p>
+    </div>
+</div>

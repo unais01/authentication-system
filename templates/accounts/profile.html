@@ -3,34 +3,25 @@
 {% block title %}My Profile | DroDot Media{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-        <div class="card">
-            <div class="card-header">
-                <h2 class="h4 mb-0">My profile</h2>
+<div class="page">
+    <div class="page-head"><h1>My profile</h1></div>
+    <div class="glass">
+        <div class="d-flex flex-wrap align-items-center gap-3">
+            <span class="avatar avatar-lg role-{{ user.role }}" aria-hidden="true">{% include 'includes/initials.html' with person=user %}</span>
+            <div style="min-width: 0">
+                <h2 class="h4 mb-1">{{ user.get_full_name|default:user.email }}</h2>
+                <span class="pill role-{{ user.role }}">{{ user.get_role_display }}</span>
             </div>
-            <div class="card-body">
-                <dl class="row mb-0">
-                    <dt class="col-sm-4">Name</dt>
-                    <dd class="col-sm-8">{{ user.get_full_name }}</dd>
-
-                    <dt class="col-sm-4">Email</dt>
-                    <dd class="col-sm-8">{{ user.email }}</dd>
-
-                    <dt class="col-sm-4">Phone</dt>
-                    <dd class="col-sm-8">{{ user.phone|default:"-" }}</dd>
-
-                    <dt class="col-sm-4">Role</dt>
-                    <dd class="col-sm-8"><span class="badge bg-secondary">{{ user.get_role_display }}</span></dd>
-
-                    <dt class="col-sm-4">Member since</dt>
-                    <dd class="col-sm-8">{{ user.date_joined|date:"d M Y" }}</dd>
-                </dl>
-            </div>
-            <div class="card-footer">
-                <a href="{% url 'accounts:profile_edit' %}" class="btn btn-primary btn-sm">Edit profile</a>
-                <a href="{% url 'accounts:password_change' %}" class="btn btn-outline-secondary btn-sm">Change password</a>
-            </div>
+        </div>
+        <dl class="details">
+            <div><dt><i class="bi bi-envelope"></i>Email</dt><dd>{{ user.email }}</dd></div>
+            <div><dt><i class="bi bi-telephone"></i>Phone</dt><dd>{{ user.phone|default:"Not added yet" }}</dd></div>
+            <div><dt><i class="bi bi-person"></i>Name</dt><dd>{{ user.get_full_name|default:"-" }}</dd></div>
+            <div><dt><i class="bi bi-calendar3"></i>Member since</dt><dd>{{ user.date_joined|date:"d M Y" }}</dd></div>
+        </dl>
+        <div class="form-actions">
+            <a href="{% url 'accounts:password_change' %}" class="btn btn-soft"><i class="bi bi-key"></i> Change password</a>
+            <a href="{% url 'accounts:profile_edit' %}" class="btn btn-brand"><i class="bi bi-pencil"></i> Edit profile</a>
         </div>
     </div>
 </div>

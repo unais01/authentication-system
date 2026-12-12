@@ -3,7 +3,8 @@
 {% block title %}Manager Dashboard | DroDot Media{% endblock %}
 
 {% block content %}
-<h2 class="mb-3">Manager dashboard</h2>
-<p class="lead">Welcome, {{ user.first_name }}.</p>
-<p>This page is available to managers and admins.</p>
+{% include 'includes/banner.html' with accent='manager' heading='Manager dashboard' note='This page is available to managers and admins.' %}
+{% include 'includes/my_summary.html' %}
+<h2 class="section-title">Quick actions</h2>
+{% include 'includes/shortcuts.html' %}
 {% endblock %}

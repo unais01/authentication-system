@@ -3,24 +3,35 @@
 {% block title %}Users | DroDot Media{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-3">
-    <h2 class="mb-0">Users</h2>
-    <a href="{% url 'accounts:user_create' %}" class="btn btn-primary">Add user</a>
+<div class="page-head">
+    <div>
+        <h1>Users</h1>
+        <p>{{ paginator.count }} {% if query or status %}matching{% else %}in total{% endif %}</p>
+    </div>
+    <a href="{% url 'accounts:user_create' %}" class="btn btn-brand"><i class="bi bi-person-plus"></i> Add user</a>
 </div>
 
-<form method="get" class="mb-3">
-    <div class="input-group">
-        <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search by name or email">
-        <button type="submit" class="btn btn-outline-secondary">Search</button>
-    </div>
-</form>
+<div class="toolbar">
+    <nav class="filters" aria-label="Filter by status">
+        <a href="{% querystring status=None page=None %}" {% if status != 'active' and status != 'inactive' %}class="active" aria-current="true"{% endif %}>All</a>
+        <a href="{% querystring status='active' page=None %}" {% if status == 'active' %}class="active" aria-current="true"{% endif %}>Active</a>
+        <a href="{% querystring status='inactive' page=None %}" {% if status == 'inactive' %}class="active" aria-current="true"{% endif %}>Inactive</a>
+    </nav>
+    <form method="get" role="search">
+        {% if status %}<input type="hidden" name="status" value="{{ status }}">{% endif %}
+        <div class="input-group">
+            <span class="input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
+            <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search by name or email" aria-label="Search by name or email">
+            <button type="submit" class="btn btn-soft">Search</button>
+        </div>
+    </form>
+</div>
 
-<div class="table-responsive">
-    <table class="table table-hover align-middle">
+<div class="glass py-2">
+    <table class="table table-hover align-middle user-table">
         <thead>
             <tr>
-                <th>Name</th>
-                <th>Email</th>
+                <th>User</th>
                 <th>Role</th>
                 <th>Status</th>
                 <th class="text-end">Actions</th>
@@ -29,34 +40,47 @@
         <tbody>
             {% for member in users %}
                 <tr>
-                    <td>{{ member.get_full_name|default:"-" }}</td>
-                    <td>{{ member.email }}</td>
-                    <td>{{ member.get_role_display }}</td>
                     <td>
+                        <div class="person">
+                            <span class="avatar role-{{ member.role }}" aria-hidden="true">{% include 'includes/initials.html' with person=member %}</span>
+                            <div style="min-width: 0">
+                                <strong>{{ member.get_full_name|default:"-" }}</strong>{% if member == user %} <span class="pill">You</span>{% endif %}
+                                <small>{{ member.email }}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td data-label="Role"><span class="pill role-{{ member.role }}">{{ member.get_role_display }}</span></td>
+                    <td data-label="Status">
                         {% if member.is_active %}
-                            <span class="badge bg-success">Active</span>
+                            <span class="pill pill-active"><i class="bi bi-check-circle-fill"></i>Active</span>
                         {% else %}
-                            <span class="badge bg-secondary">Inactive</span>
+                            <span class="pill pill-inactive"><i class="bi bi-slash-circle"></i>Inactive</span>
                         {% endif %}
                     </td>
-                    <td class="text-end">
-                        <a href="{% url 'accounts:user_update' member.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
-                        {% if member != user %}
-                            <form method="post" action="{% url 'accounts:user_toggle_active' member.pk %}" class="d-inline"
-                                  onsubmit="return confirm('Are you sure?');">
-                                {% csrf_token %}
-                                {% if member.is_active %}
-                                    <button type="submit" class="btn btn-outline-danger btn-sm">Deactivate</button>
-                                {% else %}
-                                    <button type="submit" class="btn btn-outline-success btn-sm">Activate</button>
-                                {% endif %}
-                            </form>
-                        {% endif %}
+                    <td>
+                        <div class="row-actions">
+                            <a href="{% url 'accounts:user_update' member.pk %}" class="btn btn-soft btn-sm"><i class="bi bi-pencil"></i> Edit</a>
+                            {% if member != user %}
+                                <form method="post" action="{% url 'accounts:user_toggle_active' member.pk %}"
+                                      data-action="{% if member.is_active %}Deactivate{% else %}Activate{% endif %}"
+                                      data-confirm="{% if member.is_active %}Deactivate {{ member.email }}? They will no longer be able to log in.{% else %}Activate {{ member.email }}? They will be able to log in again.{% endif %}">
+                                    {% csrf_token %}
+                                    {% if member.is_active %}
+                                        <button type="submit" class="btn btn-soft-danger btn-sm"><i class="bi bi-person-dash"></i> Deactivate</button>
+                                    {% else %}
+                                        <button type="submit" class="btn btn-soft-success btn-sm"><i class="bi bi-person-check"></i> Activate</button>
+                                    {% endif %}
+                                </form>
+                            {% endif %}
+                        </div>
                     </td>
                 </tr>
             {% empty %}
                 <tr>
-                    <td colspan="5" class="text-center text-muted">No users found.</td>
+                    <td colspan="4" class="text-center py-4">
+                        No users found.
+                        {% if query or status %}<a href="{% url 'accounts:user_list' %}">Clear search and filters</a>{% endif %}
+                    </td>
                 </tr>
             {% endfor %}
         </tbody>
@@ -64,26 +88,34 @@
 </div>
 
 {% if is_paginated %}
-    <nav>
-        <ul class="pagination justify-content-center">
-            {% if page_obj.has_previous %}
-                <li class="page-item">
-                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}">Previous</a>
-                </li>
-            {% else %}
-                <li class="page-item disabled"><span class="page-link">Previous</span></li>
-            {% endif %}
-            <li class="page-item disabled">
-                <span class="page-link">Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
-            </li>
-            {% if page_obj.has_next %}
-                <li class="page-item">
-                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}">Next</a>
-                </li>
-            {% else %}
-                <li class="page-item disabled"><span class="page-link">Next</span></li>
-            {% endif %}
-        </ul>
+    <nav class="d-flex justify-content-center align-items-center gap-3 mt-3" aria-label="Pages">
+        {% if page_obj.has_previous %}
+            <a class="btn btn-soft btn-sm" href="{% querystring page=page_obj.previous_page_number %}">Previous</a>
+        {% else %}
+            <button class="btn btn-soft btn-sm" disabled>Previous</button>
+        {% endif %}
+        <span>Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a class="btn btn-soft btn-sm" href="{% querystring page=page_obj.next_page_number %}">Next</a>
+        {% else %}
+            <button class="btn btn-soft btn-sm" disabled>Next</button>
+        {% endif %}
     </nav>
 {% endif %}
+
+<div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h2 class="modal-title h5" id="confirmTitle">Confirm</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body py-0 text-break" id="confirmText"></div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-soft" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn" id="confirmOk">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
 {% endblock %}

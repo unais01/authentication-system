@@ -3,15 +3,24 @@
 {% block title %}Edit Profile | DroDot Media{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-        <h2 class="mb-4">Edit profile</h2>
-        <form method="post">
-            {% csrf_token %}
-            {% include 'includes/form.html' %}
-            <button type="submit" class="btn btn-primary">Save changes</button>
-            <a href="{% url 'accounts:profile' %}" class="btn btn-outline-secondary">Cancel</a>
-        </form>
-    </div>
+<div class="page">
+    <a class="back-link" href="{% url 'accounts:profile' %}"><i class="bi bi-arrow-left"></i> My profile</a>
+    <div class="page-head"><h1>Edit profile</h1></div>
+    <form method="post" class="glass">
+        {% csrf_token %}
+        {% include 'includes/form_errors.html' %}
+        <fieldset class="form-section">
+            <legend><i class="bi bi-person-vcard" aria-hidden="true"></i>Your details</legend>
+            <div class="row g-3">
+                {% include 'includes/field.html' with field=form.first_name icon='person' col='col-sm-6' %}
+                {% include 'includes/field.html' with field=form.last_name icon='person' col='col-sm-6' %}
+                {% include 'includes/field.html' with field=form.phone icon='telephone' col='col-sm-6' %}
+            </div>
+        </fieldset>
+        <div class="form-actions">
+            <a href="{% url 'accounts:profile' %}" class="btn btn-soft">Cancel</a>
+            <button type="submit" class="btn btn-brand" data-loading="Saving…">Save changes</button>
+        </div>
+    </form>
 </div>
 {% endblock %}

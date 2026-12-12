@@ -1,0 +1,22 @@
+<div class="field {{ col|default:'col-12' }}{% if field.errors %} has-error{% endif %}">
+    <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if not field.field.required %} <span class="optional">(optional)</span>{% endif %}</label>
+    <div class="input-group">
+        <span class="input-group-text" aria-hidden="true"><i class="bi bi-{{ icon }}"></i></span>
+        {% if match %}
+            {% include 'includes/match_input.html' %}
+        {% else %}
+            {{ field }}
+        {% endif %}
+        {% if field.field.widget.input_type == 'password' %}
+            <button type="button" class="btn btn-soft" data-toggle-password="{{ field.id_for_label }}" aria-label="Show password" aria-pressed="false"><i class="bi bi-eye"></i></button>
+        {% endif %}
+    </div>
+    {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+    {% if rules %}
+        <ul class="checks" data-checks="{{ field.id_for_label }}">
+            <li data-rule="length">At least 8 characters</li>
+            <li data-rule="number">Not only numbers</li>
+        </ul>
+        <details class="field-hint"><summary>All password rules</summary>{{ field.help_text|safe }}</details>
+    {% endif %}
+</div>

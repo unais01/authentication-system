@@ -3,8 +3,21 @@
 {% block title %}Admin Dashboard | DroDot Media{% endblock %}
 
 {% block content %}
-<h2 class="mb-3">Admin dashboard</h2>
-<p class="lead">Welcome, {{ user.first_name }}.</p>
-<p>This page is available to admins only.</p>
-<a href="{% url 'accounts:user_list' %}" class="btn btn-primary">Manage users</a>
+{% include 'includes/banner.html' with accent='admin' heading='Admin dashboard' note='This page is available to admins only.' %}
+<div class="grid">
+    <a class="glass stat" href="{% url 'accounts:user_list' %}"><span class="tile"><i class="bi bi-people"></i></span><div><strong>{{ stats.total }}</strong><span>Total users</span></div></a>
+    <a class="glass stat" href="{% url 'accounts:user_list' %}?status=active"><span class="tile tone-green"><i class="bi bi-person-check"></i></span><div><strong>{{ stats.active }}</strong><span>Active</span></div></a>
+    <a class="glass stat" href="{% url 'accounts:user_list' %}?status=inactive"><span class="tile tone-pink"><i class="bi bi-person-dash"></i></span><div><strong>{{ stats.inactive }}</strong><span>Inactive</span></div></a>
+</div>
+<div class="glass">
+    <h2 class="h6 fw-bold">Users by role</h2>
+    <div class="meter" aria-hidden="true">
+        {% for role, label, count in role_counts %}<span class="role-{{ role }}" style="width: {% widthratio count stats.total 100 %}%"></span>{% endfor %}
+    </div>
+    <div class="legend">
+        {% for role, label, count in role_counts %}<span class="pill role-{{ role }}">{{ label }}: {{ count }}</span>{% endfor %}
+    </div>
+</div>
+<h2 class="section-title">Quick actions</h2>
+{% include 'includes/shortcuts.html' %}
 {% endblock %}
