@@ -98,3 +98,11 @@ DEFAULT_FROM_EMAIL = config(
 MESSAGE_TAGS = {messages.ERROR: 'danger'}
 
 PASSWORD_RESET_TIMEOUT = 3600
+
+if not DEBUG:
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    if config('BEHIND_PROXY', default=False, cast=bool):
+        SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
