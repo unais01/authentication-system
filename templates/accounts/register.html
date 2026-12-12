@@ -1,19 +1,31 @@
-{% extends 'base.html' %}
+{% extends 'auth_base.html' %}
 
 {% block title %}Register | DroDot Media{% endblock %}
 
-{% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-        <h2 class="mb-4">Create an account</h2>
-        <form method="post">
-            {% csrf_token %}
-            {% include 'includes/form.html' %}
-            <button type="submit" class="btn btn-primary w-100">Register</button>
-        </form>
-        <p class="mt-3 text-center">
-            Already have an account? <a href="{% url 'accounts:login' %}">Login</a>
-        </p>
-    </div>
-</div>
+{% block panel %}
+<nav class="tabs" aria-label="Account">
+    <a href="{% url 'accounts:login' %}">Log in</a>
+    <a class="active" aria-current="page" href="{% url 'accounts:register' %}">Register</a>
+</nav>
+<h1 class="mb-3">Create an account</h1>
+<form method="post">
+    {% csrf_token %}
+    {% include 'includes/form_errors.html' %}
+    <fieldset class="form-section">
+        <legend><i class="bi bi-person-vcard" aria-hidden="true"></i>Your details</legend>
+        <div class="row g-2">
+            {% include 'includes/field.html' with field=form.first_name icon='person' col='col-sm-6' %}
+            {% include 'includes/field.html' with field=form.last_name icon='person' col='col-sm-6' %}
+            {% include 'includes/field.html' with field=form.email icon='envelope' %}
+        </div>
+    </fieldset>
+    <fieldset class="form-section">
+        <legend><i class="bi bi-shield-lock" aria-hidden="true"></i>Password</legend>
+        <div class="row g-2">
+            {% include 'includes/field.html' with field=form.password1 icon='lock' rules=True %}
+            {% include 'includes/field.html' with field=form.password2 icon='lock-fill' match=form.password1.id_for_label %}
+        </div>
+    </fieldset>
+    <button type="submit" class="btn btn-brand w-100" data-loading="Creating account…">Create account</button>
+</form>
 {% endblock %}

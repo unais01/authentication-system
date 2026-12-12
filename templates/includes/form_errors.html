@@ -1,0 +1,6 @@
+{% if form.errors %}
+    <div class="alert alert-danger" role="alert">
+        <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+        <div>{% for error in form.non_field_errors %}<div>{{ error }}</div>{% empty %}Please fix the highlighted fields.{% endfor %}</div>
+    </div>
+{% endif %}

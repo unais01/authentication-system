@@ -71,11 +71,15 @@ class UserListView(RoleRequiredMixin, ListView):
                 | Q(first_name__icontains=query)
                 | Q(last_name__icontains=query)
             )
+        status = self.request.GET.get('status')
+        if status in ('active', 'inactive'):
+            queryset = queryset.filter(is_active=status == 'active')
         return queryset
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['query'] = self.request.GET.get('q', '').strip()
+        context['status'] = self.request.GET.get('status', '')
         return context
 
 

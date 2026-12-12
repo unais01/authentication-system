@@ -1,0 +1,9 @@
+<div class="grid">
+    <a class="glass shortcut" href="{% url 'accounts:profile' %}"><span class="tile tone-pink"><i class="bi bi-person"></i></span><span><strong>My profile</strong><small>View your details</small></span></a>
+    <a class="glass shortcut" href="{% url 'accounts:profile_edit' %}"><span class="tile tone-cyan"><i class="bi bi-pencil"></i></span><span><strong>Edit profile</strong><small>Update name or phone</small></span></a>
+    <a class="glass shortcut" href="{% url 'accounts:password_change' %}"><span class="tile tone-amber"><i class="bi bi-key"></i></span><span><strong>Change password</strong><small>Keep your account safe</small></span></a>
+    {% if user.role == 'admin' %}
+        <a class="glass shortcut" href="{% url 'accounts:user_list' %}"><span class="tile"><i class="bi bi-people"></i></span><span><strong>Manage users</strong><small>View, edit and deactivate</small></span></a>
+        <a class="glass shortcut" href="{% url 'accounts:user_create' %}"><span class="tile tone-green"><i class="bi bi-person-plus"></i></span><span><strong>Add user</strong><small>Create an account</small></span></a>
+    {% endif %}
+</div>

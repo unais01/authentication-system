@@ -1,0 +1,5 @@
+<div class="grid">
+    <div class="glass stat"><span class="tile"><i class="bi bi-person-badge"></i></span><div><span>Your role</span><strong class="small-value">{{ user.get_role_display }}</strong></div></div>
+    <div class="glass stat"><span class="tile tone-cyan"><i class="bi bi-calendar3"></i></span><div><span>Member since</span><strong class="small-value">{{ user.date_joined|date:"d M Y" }}</strong></div></div>
+    <div class="glass stat"><span class="tile tone-green"><i class="bi bi-telephone"></i></span><div><span>Phone</span><strong class="small-value">{% if user.phone %}{{ user.phone }}{% else %}<a href="{% url 'accounts:profile_edit' %}">Add phone</a>{% endif %}</strong></div></div>
+</div>

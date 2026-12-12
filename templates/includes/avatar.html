@@ -1,0 +1,1 @@
+<span class="avatar {{ size }}" aria-hidden="true">{% if person.first_name %}{{ person.first_name|slice:":1"|upper }}{{ person.last_name|slice:":1"|upper }}{% else %}{{ person.email|slice:":1"|upper }}{% endif %}</span>
