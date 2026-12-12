@@ -3,9 +3,10 @@
 {% block title %}Access Denied | DroDot Media{% endblock %}
 
 {% block content %}
-<div class="py-5 text-center">
-    <h1 class="display-4 fw-bold">403</h1>
-    <p class="lead">You don't have permission to view this page.</p>
-    <a href="{% url 'home' %}" class="btn btn-primary">Back to home</a>
+<div class="glass notice">
+    <span class="notice-icon" aria-hidden="true"><i class="bi bi-shield-lock"></i></span>
+    <h1>403: access denied</h1>
+    <p>You don't have permission to view this page.</p>
+    <a href="{% url 'home' %}" class="btn btn-brand">Back to home</a>
 </div>
 {% endblock %}

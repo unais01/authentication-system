@@ -1,0 +1,7 @@
+<div class="segmented" role="radiogroup" aria-label="{{ field.label }}">
+    {% for choice in field %}
+        <div>{{ choice.tag }}<label for="{{ choice.id_for_label }}">{{ choice.choice_label }}</label></div>
+    {% endfor %}
+</div>
+{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+{% if field.help_text %}<div class="field-hint"><i class="bi bi-lock"></i> {{ field.help_text }}</div>{% endif %}

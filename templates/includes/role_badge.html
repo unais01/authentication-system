@@ -1,0 +1,1 @@
+{% if person.role == 'admin' %}<span class="badge bg-danger-subtle text-danger-emphasis">{{ person.get_role_display }}</span>{% elif person.role == 'manager' %}<span class="badge bg-warning-subtle text-warning-emphasis">{{ person.get_role_display }}</span>{% else %}<span class="badge bg-primary-subtle text-primary-emphasis">{{ person.get_role_display }}</span>{% endif %}

@@ -3,7 +3,8 @@
 {% block title %}Employee Dashboard | DroDot Media{% endblock %}
 
 {% block content %}
-<h2 class="mb-3">Employee dashboard</h2>
-<p class="lead">Welcome, {{ user.first_name }}.</p>
-<p>This page is available to all logged-in users.</p>
+{% include 'includes/banner.html' with accent='employee' heading='Employee dashboard' note='This page is available to all logged-in users.' %}
+{% include 'includes/my_summary.html' %}
+<h2 class="section-title">Quick actions</h2>
+{% include 'includes/shortcuts.html' %}
 {% endblock %}

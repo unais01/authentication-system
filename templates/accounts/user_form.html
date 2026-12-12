@@ -3,15 +3,38 @@
 {% block title %}{% if form.instance.pk %}Edit User{% else %}Add User{% endif %} | DroDot Media{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-8 col-lg-6">
-        <h2 class="mb-4">{% if form.instance.pk %}Edit user{% else %}Add user{% endif %}</h2>
-        <form method="post">
-            {% csrf_token %}
-            {% include 'includes/form.html' %}
-            <button type="submit" class="btn btn-primary">Save</button>
-            <a href="{% url 'accounts:user_list' %}" class="btn btn-outline-secondary">Cancel</a>
-        </form>
-    </div>
+<div class="page">
+    <a class="back-link" href="{% url 'accounts:user_list' %}"><i class="bi bi-arrow-left"></i> All users</a>
+    <div class="page-head"><h1>{% if form.instance.pk %}Edit user{% else %}Add user{% endif %}</h1></div>
+    <form method="post" class="glass" autocomplete="off">
+        {% csrf_token %}
+        {% include 'includes/form_errors.html' %}
+        <fieldset class="form-section">
+            <legend><i class="bi bi-person-vcard" aria-hidden="true"></i>Personal details</legend>
+            <div class="row g-3">
+                {% include 'includes/field.html' with field=form.first_name icon='person' col='col-sm-6' %}
+                {% include 'includes/field.html' with field=form.last_name icon='person' col='col-sm-6' %}
+                {% include 'includes/field.html' with field=form.email icon='envelope' col='col-sm-6' %}
+                {% include 'includes/field.html' with field=form.phone icon='telephone' col='col-sm-6' %}
+            </div>
+        </fieldset>
+        <fieldset class="form-section">
+            <legend><i class="bi bi-shield-check" aria-hidden="true"></i>Role</legend>
+            {% include 'includes/roles.html' with field=form.role %}
+        </fieldset>
+        {% if form.password1 %}
+            <fieldset class="form-section">
+                <legend><i class="bi bi-shield-lock" aria-hidden="true"></i>Password</legend>
+                <div class="row g-3">
+                    {% include 'includes/field.html' with field=form.password1 icon='lock' col='col-sm-6' rules=True %}
+                    {% include 'includes/field.html' with field=form.password2 icon='lock-fill' col='col-sm-6' match=form.password1.id_for_label %}
+                </div>
+            </fieldset>
+        {% endif %}
+        <div class="form-actions">
+            <a href="{% url 'accounts:user_list' %}" class="btn btn-soft">Cancel</a>
+            <button type="submit" class="btn btn-brand" data-loading="Saving…">{% if form.instance.pk %}Save changes{% else %}Add user{% endif %}</button>
+        </div>
+    </form>
 </div>
 {% endblock %}
