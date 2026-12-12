@@ -18,6 +18,11 @@
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'home' %}">Home</a>
                     </li>
+                    {% if user.is_authenticated %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'accounts:password_change' %}">Change password</a>
+                        </li>
+                    {% endif %}
                 </ul>
                 <div class="d-flex align-items-center">
                     {% if user.is_authenticated %}

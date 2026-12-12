@@ -96,3 +96,5 @@ DEFAULT_FROM_EMAIL = config(
 )
 
 MESSAGE_TAGS = {messages.ERROR: 'danger'}
+
+PASSWORD_RESET_TIMEOUT = 3600
