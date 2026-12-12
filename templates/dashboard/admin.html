@@ -6,4 +6,5 @@
 <h2 class="mb-3">Admin dashboard</h2>
 <p class="lead">Welcome, {{ user.first_name }}.</p>
 <p>This page is available to admins only.</p>
+<a href="{% url 'accounts:user_list' %}" class="btn btn-primary">Manage users</a>
 {% endblock %}

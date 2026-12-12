@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block title %}Users | DroDot Media{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="mb-0">Users</h2>
+    <a href="{% url 'accounts:user_create' %}" class="btn btn-primary">Add user</a>
+</div>
+
+<form method="get" class="mb-3">
+    <div class="input-group">
+        <input type="search" name="q" value="{{ query }}" class="form-control" placeholder="Search by name or email">
+        <button type="submit" class="btn btn-outline-secondary">Search</button>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for member in users %}
+                <tr>
+                    <td>{{ member.get_full_name|default:"-" }}</td>
+                    <td>{{ member.email }}</td>
+                    <td>{{ member.get_role_display }}</td>
+                    <td>
+                        {% if member.is_active %}
+                            <span class="badge bg-success">Active</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{% url 'accounts:user_update' member.pk %}" class="btn btn-outline-primary btn-sm">Edit</a>
+                        {% if member != user %}
+                            <form method="post" action="{% url 'accounts:user_toggle_active' member.pk %}" class="d-inline"
+                                  onsubmit="return confirm('Are you sure?');">
+                                {% csrf_token %}
+                                {% if member.is_active %}
+                                    <button type="submit" class="btn btn-outline-danger btn-sm">Deactivate</button>
+                                {% else %}
+                                    <button type="submit" class="btn btn-outline-success btn-sm">Activate</button>
+                                {% endif %}
+                            </form>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">No users found.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% if is_paginated %}
+    <nav>
+        <ul class="pagination justify-content-center">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}">Previous</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">Previous</span></li>
+            {% endif %}
+            <li class="page-item disabled">
+                <span class="page-link">Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+            </li>
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if query %}&q={{ query|urlencode }}{% endif %}">Next</a>
+                </li>
+            {% else %}
+                <li class="page-item disabled"><span class="page-link">Next</span></li>
+            {% endif %}
+        </ul>
+    </nav>
+{% endif %}
+{% endblock %}
